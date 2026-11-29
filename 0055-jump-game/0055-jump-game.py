@@ -1,9 +1,9 @@
 class Solution(object):
     def canJump(self, nums):
-        n=len(nums)
-        leng=n-1
-        for i in range(n-1,-1,-1):
-            if (i + nums[i]) >=leng:
-                leng=i
-        return leng==0  
+        max_reach=0
+        for i, jump in enumerate(nums):
+            if i > max_reach:
+                return False
+            max_reach=max(max_reach,i+jump)
+        return True
         
