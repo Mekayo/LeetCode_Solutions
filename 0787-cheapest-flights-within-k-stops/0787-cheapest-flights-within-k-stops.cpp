@@ -1,39 +1,37 @@
 class Solution {
 public:
-    int findCheapestPrice(int n, vector<vector<int>>& flights, int src, int dst,
-                          int k) {
-        vector<vector<pair<int, int>>> adj(n);
-
-        for (auto el : flights) {
-            int u = el[0];
-            int v = el[1];
-            int wt = el[2];
-            adj[u].push_back({v, wt});
+    int findCheapestPrice(int n, vector<vector<int>>& flights, int src, int dst, int k) {
+        vector<vector<pair<int,int>>> adj(n);
+        
+        for(auto it : flights){
+            int u=it[0];
+            int v=it[1];
+            int wgt=it[2];
+            adj[u].push_back({v,wgt});
         }
-        queue<tuple<int, int, int>> q;
-        vector<int> dist(n, 1e9);
-        dist[src] = 0;
-        q.push({0, src, 0});
 
-        while (!q.empty()) {
-            auto [st, node, wt] = q.front();
+        queue<tuple<int,int,int>> q;
+        vector<int> dist(n,1e9);
+        dist[src]=0;
+        q.push({0,src,0});
+
+        while(!q.empty()){
+            auto [st,node,wgt]=q.front();
             q.pop();
-            // 
-            if (st > k)
-                continue;
-            // 
-            for (auto& it : adj[node]) {
-                int v = it.first;
-                int wgt = it.second;
-                if (wgt + wt < dist[v] && st <= k) {
-                    dist[v] = wgt + wt;
-                    q.push({st + 1, v, wgt + wt});
+            if(st > k) continue;
+
+            for(auto it : adj[node]){
+                int v=it.first;
+                int wt= it.second;
+                
+                if(wgt+wt < dist[v] && st <=k){
+                    dist[v]=wt+wgt;
+                    q.push({st+1,v,wgt+wt});
                 }
             }
         }
+        if(dist[dst] ==1e9) return -1;
 
-        if (dist[dst] == 1e9)
-            return -1;
         return dist[dst];
     }
 };
