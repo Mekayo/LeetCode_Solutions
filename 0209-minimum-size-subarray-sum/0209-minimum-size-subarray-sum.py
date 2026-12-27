@@ -12,4 +12,4 @@ class Solution(object):
                 L+=1
             
         
-        return min_length if min_length!=1e9 else 0  
+        return min_length if min_length<=len(nums) else 0  
